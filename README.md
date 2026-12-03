@@ -9,7 +9,7 @@
                                                                                                                |___/ 
 ```
 
-**PasswordGuard-Security**
+**Paskrypan**
 
 *Advanced Password Security Tool with Zero-Knowledge Breach Detection*
 
@@ -38,7 +38,7 @@
 *This project was not created to solve a client requirement or academic assignment. It emerged from personal curiosity and a deep passion for understanding the intricate mechanisms of digital security. It serves as a testament to the belief that robust security tools should be accessible, transparent, and built with user privacy as the foremost consideration.*
 
 ### Why We Built It
-In an era where data breaches are ubiquitous, relying on simple regex checks (e.g., "must contain one uppercase letter") is insufficient for securing digital identities. We observed a gap between complex, command-line security auditing tools and overly simplistic web-based password meters. We built CyberGuard to bridge this gap, offering advanced entropy analysis and real-time breach detection directly within the browser, without ever compromising user privacy.
+In an era where data breaches are ubiquitous, relying on simple regex checks (e.g., "must contain one uppercase letter") is insufficient for securing digital identities. We observed a gap between complex, command-line security auditing tools and overly simplistic web-based password meters. We built Paskrypan to bridge this gap, offering advanced entropy analysis and real-time breach detection directly within the browser, without ever compromising user privacy.
 
 ### Who We Are
 This project was developed as a comprehensive submission for the Adaovi cybersecurity internship hackathon. It represents a synthesis of modern web development practices and fundamental cryptographic principles, assembled by individuals dedicated to advancing usable security.
@@ -49,7 +49,7 @@ This project was developed as a comprehensive submission for the Adaovi cybersec
 3. **Accurate Strength Metrics**: Moving beyond binary pass/fail regex models to a granular, weighted scoring system that accurately reflects algorithmic entropy and pattern predictability.
 
 ### How We Built It
-CyberGuard is engineered entirely with Vanilla JavaScript, HTML5, and CSS3. We intentionally avoided heavy frameworks (like React or Vue) to ensure a zero-dependency architecture. This drastically reduces the supply chain attack surface and results in an extremely lightweight, performant application. The core engine utilizes asynchronous JavaScript (Promises/Async-Await) to interface with the Web Crypto API for secure random number generation and hashing.
+Paskrypan is engineered entirely with Vanilla JavaScript, HTML5, and CSS3. We intentionally avoided heavy frameworks (like React or Vue) to ensure a zero-dependency architecture. This drastically reduces the supply chain attack surface and results in an extremely lightweight, performant application. The core engine utilizes asynchronous JavaScript (Promises/Async-Await) to interface with the Web Crypto API for secure random number generation and hashing.
 
 ### Security & UX
 Security tools often suffer from poor user experience, leading to low adoption rates. We prioritized a sleek, dark-mode, high-tech interface (`Inter` typography, glassmorphic elements, smooth state transitions) to make security engaging. The UI provides immediate, actionable feedback rather than generic warnings, guiding the user toward better security practices without friction.
@@ -60,7 +60,7 @@ Security tools often suffer from poor user experience, leading to low adoption r
 
 ### Future Roadmap
 - WebAssembly (Wasm) implementation of hashing algorithms for even faster, native-speed processing.
-- A browser extension variant of CyberGuard for seamless credential auditing across platforms.
+- A browser extension variant of Paskrypan for seamless credential auditing across platforms.
 - Native mobile application wrappers using progressive web app (PWA) standards.
 
 ---
@@ -90,13 +90,13 @@ Security tools often suffer from poor user experience, leading to low adoption r
 
 ## 1. Introduction
 
-CyberGuard is a state-of-the-art, client-side web application designed to evaluate, verify, and generate secure passwords. Unlike traditional password checkers that send plaintext passwords to a server for analysis—introducing massive security vulnerabilities—CyberGuard performs all entropy calculations and cryptographic hashing locally within the user's browser. 
+Paskrypan is a state-of-the-art, client-side web application designed to evaluate, verify, and generate secure passwords. Unlike traditional password checkers that send plaintext passwords to a server for analysis—introducing massive security vulnerabilities—Paskrypan performs all entropy calculations and cryptographic hashing locally within the user's browser. 
 
 The system leverages the highly respected **Have I Been Pwned (HIBP)** API via a strict K-Anonymity protocol to cross-reference user input against billions of known breached passwords. This ensures that users are immediately alerted if their chosen credential has been compromised in past data leaks, allowing them to take proactive defensive measures.
 
 ## 2. Technology Stack
 
-CyberGuard is built upon a robust, zero-dependency foundation to ensure maximum security, performance, and maintainability.
+Paskrypan is built upon a robust, zero-dependency foundation to ensure maximum security, performance, and maintainability.
 
 - **Frontend Interface**: HTML5 (Semantic Structure)
 - **Styling**: CSS3 (Vanilla CSS, CSS Variables, Flexbox, CSS Grid)
@@ -111,7 +111,7 @@ CyberGuard is built upon a robust, zero-dependency foundation to ensure maximum 
 As the user types, the input is continuously analyzed against multiple vectors: length, character diversity, and pattern predictability. The engine strictly computes true mathematical entropy ($E = L \\times \\log_2(R)$) and displays it live. A rigorous offline "Time-to-Crack" estimator determines resistance against modern brute-force hardware, mapping directly to the **2025 Hive Systems password metrics** (scaling up to "463qn+ years").
 
 ### Zero-Knowledge Breach Detection
-CyberGuard hashes the password using SHA-1 locally. Only the first 5 characters of the resulting hex string are transmitted to the HIBP API. The API returns a list of all breached suffixes matching that prefix. The local client then searches this list for the remaining characters of the user's hash.
+Paskrypan hashes the password using SHA-1 locally. Only the first 5 characters of the resulting hex string are transmitted to the HIBP API. The API returns a list of all breached suffixes matching that prefix. The local client then searches this list for the remaining characters of the user's hash.
 
 ### Strict Cryptographic Generator & Seed Hashing
 A built-in utility allows users to specify constraints and an optional "Memorable Keyword". To guarantee enterprise-grade unpredictability:
@@ -132,7 +132,7 @@ A built-in utility allows users to specify constraints and an optional "Memorabl
 
 ### High-Level Architecture
 
-The architecture of CyberGuard is designed to be fully decentralized from any proprietary backend. The browser acts as the primary compute node, interfacing directly with external public APIs only when absolutely necessary, and only with anonymized data.
+The architecture of Paskrypan is designed to be fully decentralized from any proprietary backend. The browser acts as the primary compute node, interfacing directly with external public APIs only when absolutely necessary, and only with anonymized data.
 
 ```mermaid
 graph TD
@@ -213,7 +213,7 @@ sequenceDiagram
 The project relies on a clean, modular file structure, separating presentation, styling, and behavioral logic.
 
 ```text
-PasswordGuard-Security/
+Paskrypan/
 │
 ├── index.html          # Main application entry point and DOM structure
 ├── style.css           # Styling rules, CSS variables, dark-mode theme
@@ -232,14 +232,14 @@ PasswordGuard-Security/
 
 ## 6. Installation & Deployment
 
-Due to its static nature, CyberGuard requires no backend compilation, database provisioning, or complex environment setup. It is ready for deployment out of the box.
+Due to its static nature, Paskrypan requires no backend compilation, database provisioning, or complex environment setup. It is ready for deployment out of the box.
 
 ### Local Development
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/TheOrionGD/PasswordGuard-Security.git
-   cd PasswordGuard-Security
+   git clone https://github.com/TheOrionGD/Paskrypan.git
+   cd Paskrypan
    ```
 
 2. **Serve the files:**
@@ -279,15 +279,15 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 Build and run:
 ```bash
-docker build -t cyberguard .
-docker run -d -p 8080:80 cyberguard
+docker build -t paskrypan .
+docker run -d -p 8080:80 paskrypan
 ```
 
 ---
 
 ## 7. API & Internal Methods Documentation
 
-While CyberGuard is a frontend application, its internal Javascript architecture is built around highly modular, documented functions.
+While Paskrypan is a frontend application, its internal Javascript architecture is built around highly modular, documented functions.
 
 ### `analyzePassword(password: string) -> Object`
 
@@ -342,7 +342,7 @@ Converts a plaintext string into a hexadecimal SHA-1 hash utilizing the browser'
 
 ## 8. Security & Privacy Model
 
-CyberGuard's architecture is fundamentally built upon the principle of Zero Trust regarding user input. 
+Paskrypan's architecture is fundamentally built upon the principle of Zero Trust regarding user input. 
 
 ### K-Anonymity Explained
 To verify if a password is compromised without revealing it, we utilize the HIBP K-Anonymity model. 
@@ -355,19 +355,19 @@ To verify if a password is compromised without revealing it, we utilize the HIBP
 **Why this matters:** The server never receives the plaintext password. Furthermore, even the hash is protected. Because hundreds of passwords share the same 5-character prefix, the server mathematically cannot determine which specific password within that anonymity set the user is inquiring about.
 
 ### Random Number Generation Vulnerabilities
-Many beginner security tools use `Math.random()` to generate passwords. This is a severe vulnerability, as the pseudo-random number generator (PRNG) state can be predicted. CyberGuard strictly enforces the use of `window.crypto.getRandomValues()`, which interfaces with the operating system's hardware-based entropy pool (e.g., `/dev/urandom` on Unix), ensuring cryptographically secure outputs.
+Many beginner security tools use `Math.random()` to generate passwords. This is a severe vulnerability, as the pseudo-random number generator (PRNG) state can be predicted. Paskrypan strictly enforces the use of `window.crypto.getRandomValues()`, which interfaces with the operating system's hardware-based entropy pool (e.g., `/dev/urandom` on Unix), ensuring cryptographically secure outputs.
 
 ---
 
 ## 9. Scalability Considerations
 
-Because CyberGuard processes all logic client-side, its backend scalability profile is theoretically infinite. The server's only responsibility is delivering three static files (HTML, CSS, JS).
+Because Paskrypan processes all logic client-side, its backend scalability profile is theoretically infinite. The server's only responsibility is delivering three static files (HTML, CSS, JS).
 
 - **Bandwidth:** The total initial payload is under 20KB.
 - **Compute:** Zero backend CPU utilization required for password hashing or analysis.
 - **API Limits:** The HIBP API handles millions of requests globally. By implementing a 500ms debounce timer on input events, we prevent rapid-fire requests, drastically reducing API consumption and eliminating the risk of client-side rate limiting.
 
-For massive deployments, CyberGuard can be placed behind a Content Delivery Network (CDN) like Cloudflare or AWS CloudFront to ensure global, low-latency availability.
+For massive deployments, Paskrypan can be placed behind a Content Delivery Network (CDN) like Cloudflare or AWS CloudFront to ensure global, low-latency availability.
 
 ---
 
@@ -447,7 +447,7 @@ Ensuring the reliability of a security tool is paramount. While automated test s
 
 ## 13. Contributing
 
-We welcome contributions from the security and development community. To contribute to CyberGuard:
+We welcome contributions from the security and development community. To contribute to Paskrypan:
 
 1. **Fork the repository** on GitHub.
 2. **Create a feature branch:** `git checkout -b feature/AdvancedEntropy`
@@ -494,8 +494,8 @@ SOFTWARE.
 
 ## 15. Frequently Asked Questions (FAQ)
 
-**Q: Does CyberGuard store or log my passwords?**  
-**A:** No. CyberGuard is a fully client-side application. Your passwords never leave your device. The application does not contain any telemetry, tracking, or database connection logic.
+**Q: Does Paskrypan store or log my passwords?**  
+**A:** No. Paskrypan is a fully client-side application. Your passwords never leave your device. The application does not contain any telemetry, tracking, or database connection logic.
 
 **Q: How does the breach detection work if my password isn't sent to a server?**  
 **A:** We use the K-Anonymity privacy model. Your password is mathematically scrambled (hashed) on your machine. We only send a tiny fragment (the first 5 characters) of that scrambled hash to the API. The API returns thousands of known breaches matching that fragment, and your browser searches that local list.
